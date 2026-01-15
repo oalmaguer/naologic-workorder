@@ -59,4 +59,3 @@ npm run build
 - `src/app/components`: Contains the main UI components (Workorders, Workorder-Table, Create-Workorder).
 - `src/app/services`: Contains the business logic (WorkOrderService, PanelService).
 - `src/app/models`: Contains the shared interfaces and data structures (`WorkOrderDocument`, `WorkCenterDocument`).
-- `src/app/brain`: Project documentation and walkthroughs.
