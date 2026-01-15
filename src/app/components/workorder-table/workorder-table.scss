@@ -1,0 +1,250 @@
+.timeline-container {
+  display: flex;
+  height: 80vh;
+  font-family: 'Circular-Std', sans-serif;
+  border: 1px solid #ececec;
+
+  .sidebar {
+    width: 360px; // Fixed width for work centers
+    flex-shrink: 0;
+    border-right: 1px solid #ececec;
+    background: #fff;
+
+    .header-cell {
+      height: 30px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .name-cell {
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .header-cell {
+      font-weight: 500;
+      color: #888;
+    }
+  }
+
+  .timeline-grid-wrapper {
+    flex-grow: 1;
+    overflow-x: auto; // Enables horizontal scrolling
+    position: relative;
+
+    .timeline-grid {
+      display: grid;
+      // The columns are defined dynamically in the HTML
+
+      .header-cell {
+        max-width: 200px;
+        height: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #f5f5f5;
+        font-size: 14px;
+        font-weight: 500px;
+        color: #687196;
+        position: relative;
+
+        .current-period-badge {
+          font-size: 10px;
+          color: #3E40DB;
+          font-weight: 600;
+          margin-top: 2px;
+          background-color: #D4D7FF;
+          width: 100%;
+          text-align: center;
+          top: 26px;
+          position: absolute;
+          border-radius: 5px;
+          height: 22px;
+          z-index: 100;
+          padding-top: .2rem;
+
+        }
+      }
+
+      .grid-cell {
+        height: 60px;
+        max-width: 200px;
+        border-right: 1px solid #f5f5f5;
+        background-color: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: #f9f9ff; // Hover state from design
+        }
+      }
+
+      .row-container {
+        display: flex;
+        position: relative;
+        height: 60px;
+        z-index: 1;
+
+        &.has-open-menu {
+          z-index: 100 !important;
+        }
+
+        .grid-cell {
+          flex: 1;
+          max-width: 200px;
+        }
+
+        .work-order-bar {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          height: 32px;
+          min-width: 160px;
+          border-radius: 4px;
+          border: 1px solid;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 8px;
+          font-size: 12px;
+          font-weight: 500;
+          cursor: pointer;
+          z-index: 10;
+
+          &.is-menu-open {
+            z-index: 1000 !important;
+          }
+
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+          transition: box-shadow 0.2s ease,
+          transform 0.2s ease;
+          overflow: visible;
+
+          &:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+            transform: translateY(-50%) scale(1.02);
+          }
+
+          .work-order-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+            margin-right: 8px;
+          }
+
+          .work-order-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+
+            .status-pill {
+              font-size: 11px;
+              font-weight: 500;
+              white-space: nowrap;
+              padding: 3px 8px;
+              border-radius: 5px;
+              line-height: 1.2;
+            }
+
+            .menu-container {
+              position: relative;
+              flex-shrink: 0;
+
+              .menu-btn {
+                background: transparent;
+                border: none;
+                padding: 0 4px;
+                font-size: 16px;
+                cursor: pointer;
+                opacity: 0.7;
+                transition: opacity 0.2s;
+
+                &:hover {
+                  opacity: 1;
+                }
+              }
+
+              .context-menu {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                margin-top: 4px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+                border: 1px solid #e5e5e5;
+                z-index: 9999;
+                min-width: 200px;
+                overflow: hidden;
+
+                .context-menu-item {
+                  display: block;
+                  width: 100%;
+                  padding: 10px 16px;
+                  border: none;
+                  background: transparent;
+                  text-align: left;
+                  font-size: 14px;
+                  color: #333;
+                  cursor: pointer;
+                  transition: background-color 0.2s;
+
+                  &:hover {
+                    background-color: #f5f5f5;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.current-month-badge {
+  position: absolute;
+  top: 40px; // Start below the header
+  background: #e0e0ff;
+  color: #5c5cff;
+  padding: 2px 8px;
+  font-size: 11px;
+  z-index: 1000;
+  width: 100%;
+  text-align: center;
+}
+
+.now-indicator {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #5c5cff;
+  pointer-events: none;
+  z-index: 100;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: #5c5cff;
+    border-radius: 50%;
+  }
+}

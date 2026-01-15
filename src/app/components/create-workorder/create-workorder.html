@@ -1,0 +1,74 @@
+<!-- Overlay as sibling, behind the panel -->
+<div class="panel-overlay" *ngIf="isOpen$ | async" (click)="onCancel()"></div>
+
+<div class="slide-panel" [class.open]="isOpen$ | async">
+  <div class="panel-content">
+    <div class="panel-header">
+      <div class="text">
+
+        <h2>{{ isEditMode ? 'Edit Work Order' : 'Work Order Details' }}</h2>
+        <p class="subtitle">Specify the dates, name and status for this order</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+        <button class="btn-create" (click)="onSave()">{{ isEditMode ? 'Update' : 'Create' }}</button>
+      </div>
+    </div>
+
+    <form [formGroup]="workorderForm" class="panel-form">
+      <div class="form-group">
+        <label for="workOrderName">Work Order Name</label>
+        <input id="workOrderName" type="text" formControlName="workOrderName" placeholder="Acme Inc." />
+      </div>
+
+      <div class="form-group status-group">
+        <label for="status">Status</label>
+        <ng-select id="status" formControlName="status" [items]="statusOptions" bindLabel="label" bindValue="value"
+          placeholder="Select status" [clearable]="false" [searchable]="false">
+          <ng-template ng-label-tmp let-item="item">
+            <span class="status-pill" [ngClass]="'status-' + item.value">{{ item.label }}</span>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            <span [ngClass]="'status-' + item.value">{{ item.label }}</span>
+          </ng-template>
+        </ng-select>
+      </div>
+
+      <div class="form-group">
+        <label for="workCenter">Work Center</label>
+        <ng-select id="workCenter" formControlName="workCenter" [items]="workCenterOptions" bindLabel="label"
+          bindValue="value" placeholder="Select work center"></ng-select>
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">End date</label>
+        <div class="input-group">
+          <input id="endDate" class="form-control" formControlName="endDate" placeholder="02.01.2026" ngbDatepicker
+            #endDatePicker="ngbDatepicker" [navigation]="'select'" readonly (click)="endDatePicker.toggle()" />
+
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="startDate">Start date</label>
+        <div class="input-group">
+          <input id="startDate" class="form-control" formControlName="startDate" placeholder="01.01.2026" ngbDatepicker
+            #startDatePicker="ngbDatepicker" [navigation]="'select'" readonly (click)="startDatePicker.toggle()" />
+
+        </div>
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+      }
+    </form>
+
+    <!-- <div class="panel-footer">
+      <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button class="btn-create" (click)="onSave()">{{ isEditMode ? 'Update' : 'Create' }}</button>
+    </div> -->
+  </div>
+</div>

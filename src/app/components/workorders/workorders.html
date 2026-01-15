@@ -1,0 +1,22 @@
+<div class="wo-container">
+
+  <div class="content">
+    <div class="title-row">
+      <h1 class="title">Work Orders</h1>
+    </div>
+
+    <div class="controls-row">
+      <div class="timescale" [formGroup]="timescaleForm">
+        <span class="timescale-label">Timescale</span>
+        <ng-select [items]="timescaleOptions" formControlName="timescale" bindLabel="label" bindValue="value"
+          [clearable]="false" [searchable]="false" ngDefaultControl>
+        </ng-select>
+      </div>
+    </div>
+
+    <app-workorder-table [workOrders]="workOrders$ | async"
+      [timescale]="timescaleForm.get('timescale')?.value"></app-workorder-table>
+  </div>
+
+  <app-create-workorder></app-create-workorder>
+</div>

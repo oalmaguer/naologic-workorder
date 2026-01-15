@@ -1,0 +1,61 @@
+<div class="timeline-container">
+  <aside class="sidebar">
+    <div class="header-cell">Work Center</div>
+    @for (center of workCenters; track center.data.name) {
+    <div class="name-cell">
+      {{ center.data.name }}
+    </div>
+    }
+  </aside>
+
+  <section class="timeline-grid-wrapper">
+    <div class="timeline-grid" [style.grid-template-columns]="'repeat(' + columns.length + ', ' + columnWidth + 'px)'">
+      @for (month of columns; track month) { <div class="header-cell date-header">
+        {{ month }}
+        @if (columns.indexOf(month) === currentIndex) {
+        <span class="current-period-badge">Current month</span>
+        }
+      </div>
+      } @for (center of workCenters; track center.docId) {
+      <!-- Row container for each work center -->
+      <div class="row-container" [style.grid-column]="'1 / -1'" [class.has-open-menu]="isRowMenuOpen(center.docId)">
+        <!-- Grid cells for clicking -->
+        @for (month of columns; track month; let i = $index) {
+        <div class="grid-cell" (click)="onCellClick(center.docId, i)"></div>
+        }
+
+        <!-- Work order bars for this work center -->
+        @for (workOrder of getWorkOrdersForCenter(center.docId); track workOrder.docId) {
+        <div class="work-order-bar" [class.is-menu-open]="openMenuId === workOrder.docId"
+          [style.left]="getWorkOrderStyle(workOrder).left" [style.width]="getWorkOrderStyle(workOrder).width"
+          [style.background-color]="getStatusColor(workOrder.data.status)"
+          [style.border-color]="getStatusBorderColor(workOrder.data.status)"
+          [style.color]="getStatusTextColor(workOrder.data.status)"
+          [title]="workOrder.data.name + ' (' + workOrder.data.status + ')'">
+          <span class="work-order-name">{{ workOrder.data.name }}</span>
+          <div class="work-order-actions">
+            <span class="status-pill" [style.background-color]="getStatusPillColor(workOrder.data.status)"
+              [style.color]="getStatusPillTextColor(workOrder.data.status)">
+              {{ getStatusLabel(workOrder.data.status) }}
+            </span>
+            <div class="menu-container">
+              <button class="menu-btn" [style.color]="getStatusTextColor(workOrder.data.status)"
+                (click)="toggleMenu($event, workOrder.docId)">⋯</button>
+              @if (openMenuId === workOrder.docId) {
+              <div class="context-menu">
+                <button class="context-menu-item" (click)="onEdit(workOrder)">Edit</button>
+                <button class="context-menu-item" (click)="onDelete(workOrder)">Delete</button>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+
+      <div class="now-indicator" [style.left]="getNowIndicatorStyle().left"
+        [style.display]="getNowIndicatorStyle().display"></div>
+    </div>
+  </section>
+</div>

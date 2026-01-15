@@ -1,59 +1,62 @@
-# Naologic
+# Work Order Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.6.
+A modern, timeline-based work order management application built with Angular for the Naologic project. This application allows users to visualize, create, and manage work orders across various work centers with a dynamic and responsive interface.
 
-## Development server
+##  Features
 
-To start a local development server, run:
+- **Timeline Grid**: Visualize work orders across different timescales (Hour, Day, Week, Month).
+- **Interactive Creation**: Click any empty cell on the timeline grid to open the "Create Work Order" panel with pre-filled starting date and work center based on the click position.
+- **Dynamic "Now" Indicator**: Real-time vertical indicator showing the current time on the timeline across all zoom levels.
+- **Robust Validation**: Form validation ensuring all fields are filled and start/end dates are logically consistent.
+- **Overlap Detection**: Automatic checks to prevent work order overlaps within the same work center.
+- **Pill Scaling**: Intelligent work order bar sizing that ensures status labels and actions remain readable even for short durations.
+- **Replicated UI**: UI replicated from provided Sketch File.
 
-```bash
-ng serve
-```
+##  Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Framework**: [Angular](https://angular.io/) (v21)
+- **Styling**: [Vanilla SCSS](https://sass-lang.com/)
+- **Components**: [NgbBootstrap](https://ng-bootstrap.github.io/), [NgSelect](https://github.com/ng-select/ng-select)
+- **State Management**: Reactive programming with [RxJS](https://rxjs.dev/)
 
-## Code scaffolding
+##  Installation
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1.  **Clone the repository**:
+    ```bash
+    git clone <repository-url>
+    cd naologic
+    ```
 
-```bash
-ng generate component component-name
-```
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+##  Running the Application
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+To start the development server:
 
 ```bash
-ng test
+npm start
+```
+or
+```bash
+ng serve --open
 ```
 
-## Running end-to-end tests
+The application will be available at `http://localhost:4200/`.
 
-For end-to-end (e2e) testing, run:
+##  Build
+
+To build the project for production:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+##  Project Structure
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/components`: Contains the main UI components (Workorders, Workorder-Table, Create-Workorder).
+- `src/app/services`: Contains the business logic (WorkOrderService, PanelService).
+- `src/app/models`: Contains the shared interfaces and data structures (`WorkOrderDocument`, `WorkCenterDocument`).
+- `src/app/brain`: Project documentation and walkthroughs.
